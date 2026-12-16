@@ -1,25 +1,16 @@
 # TalentBridge — Job Portal
 
-Job portal candidate workspace with a browser-local demo UI and a separately testable Node.js REST API.
+A job portal portfolio application with a browser interface and Node.js REST API.
 
-## Browser UI
-- Browse sample job listings
-- Search by role/location
-- Save jobs and track application status locally
+## Features
+- Browse and search sample job listings
+- Save jobs and track application status in the browser
+- REST API for job record CRUD and search
+- SQLite persistence for API records
+- Register/login interface with bearer-token storage
+- Optional API authentication enforcement
 
-The browser UI currently stores demo state in localStorage; it is **not yet wired to the REST API**.
-
-## REST API
-- `GET /api/health`
-- `GET /api/jobs?q=keyword`
-- `GET /api/jobs/:id`
-- `POST /api/jobs` — `{"title":"Web Developer","location":"Remote","company":"Example Co","salary":"Negotiable"}`
-- `PATCH /api/jobs/:id`
-- `DELETE /api/jobs/:id`
-- Optional bearer-token authentication via `/api/auth/register`, `/api/auth/login`, and `/api/auth/me`
-- SQLite persistence and request validation
-
-## Run and test
+## Run locally
 Requirements: Node.js 20+ and npm.
 
 ```bash
@@ -30,7 +21,17 @@ npm start
 
 Open http://localhost:3000.
 
-To require authentication, set a random `SESSION_SECRET` of at least 32 characters and enable `AUTH_REQUIRED=true`.
+## API
+- `GET /api/health`
+- `GET /api/jobs?q=keyword`
+- `GET /api/jobs/:id`
+- `POST /api/jobs` — `{"title":"Web Developer","location":"Remote","company":"Example Co","salary":"Negotiable"}`
+- `PATCH /api/jobs/:id`
+- `DELETE /api/jobs/:id`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+
+## Authentication and storage
+Authentication is optional by default. To require a valid bearer token for job API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
 
 Bash:
 ```bash
@@ -44,13 +45,13 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Credentials are stored in `data/users.json`; job records use SQLite in `data/app.sqlite`.
+Job records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
 
-## Limitations
-The UI and API are separate; authentication is optional unless enabled. This is a portfolio MVP, not a production job marketplace.
+## Scope
+This is a portfolio job portal MVP, not a production recruitment marketplace. Add employer/candidate roles, applications workflow, moderation, HTTPS, backups and monitoring before public deployment.
 
 ## Stack
-HTML · CSS · Vanilla JavaScript · Node.js · SQLite
+HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
 
 ## License
 MIT
