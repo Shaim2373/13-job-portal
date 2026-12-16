@@ -1,14 +1,14 @@
-# TalentBridge — Job Portal
+# TalentBridge — Job Listing Management MVP
 
-A job portal portfolio application with a browser interface and Node.js REST API.
+A job listing management portfolio MVP with a browser interface and Node.js REST API.
 
-## Features
-- Browse and search sample job listings
-- Save jobs and track application status in the browser
-- REST API for job record CRUD and search
+## Implemented
+- Create, edit, delete and search job records
+- Title, location, company and salary fields
 - SQLite persistence for API records
 - Register/login interface with bearer-token storage
 - Optional API authentication enforcement
+- Responsive interface and safe text rendering
 
 ## Run locally
 Requirements: Node.js 20+ and npm.
@@ -30,8 +30,8 @@ Open http://localhost:3000.
 - `DELETE /api/jobs/:id`
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 
-## Authentication and storage
-Authentication is optional by default. To require a valid bearer token for job API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
+## Authentication and data
+Authentication is optional by default. Set `AUTH_REQUIRED=true` and a random `SESSION_SECRET` of at least 32 characters to protect job API routes. Job records use `data/app.sqlite`; password hashes use `data/users.json`.
 
 Bash:
 ```bash
@@ -45,10 +45,8 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Job records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
-
-## Scope
-Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio job portal MVP, not a production recruitment marketplace. Add employer/candidate roles, applications workflow, moderation, HTTPS, backups and monitoring before public deployment.
+## Not included yet
+Candidate/employer role separation, job applications, saved-job accounts, CV uploads, interview scheduling and application tracking. This is a job listing CRUD MVP, not a complete recruitment marketplace.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
